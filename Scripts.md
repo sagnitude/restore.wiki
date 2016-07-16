@@ -5,8 +5,8 @@ process.umask(077);
 
 var argv = process.argv;
 
-if (argv.length < 4) {
-  console.log("2 arguments required, example: node x.js username password");
+if (argv.length < 5) {
+  console.log("3 arguments required, example: node x.js username email password");
   process.exit(0);
   return;
 }
@@ -23,8 +23,8 @@ server  = new reStore({
 
 server._store.createUser({
   username: argv[2],
-  password: argv[3],
-  email: 'test@sagnitude.com'
+  password: argv[4],
+  email: argv[3]
 }, function(err) {
   if (err) {
     console.log('ERROR: ' + JSON.stringify())
